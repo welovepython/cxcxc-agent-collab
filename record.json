@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T05:30:51.103Z",
+ "exportedAt": "2026-12-28T05:41:29.494Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -40,6 +40,20 @@
    "type": "comment",
    "card": 1,
    "text": "做了什麼：接手 #1，確認 app/ 是靜態網站。\n結果：將使用 Nginx 提供首頁，正在準備本機 Docker 測試環境。\n接下來要誰做什麼：由 @Gimin1012 建置映像檔、測試容器並送出 PR。"
+  },
+  {
+   "t": "2026-12-28T05:40:58Z",
+   "who": "Gimin1012",
+   "type": "move",
+   "card": 1,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T05:41:00Z",
+   "who": "Gimin1012",
+   "type": "comment",
+   "card": 1,
+   "text": "做了什麼：新增 Dockerfile，並從 card-1 送出 PR #4。\n結果：在 GitHub Codespaces 建置成功，啟動容器後首頁回傳 HTTP 200，內容與 app/index.html 完全一致。\n接下來要誰做什麼：請 B（@xu3469）驗收 PR #4，並確認 Codespaces 測試結果是否可作為本機測試要求的驗收依據。"
   }
  ]
 }
