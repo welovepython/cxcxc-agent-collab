@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T05:21:44.032Z",
+ "exportedAt": "2026-12-28T05:30:51.103Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -26,6 +26,20 @@
    "card": 3,
    "title": "用 GitHub Actions 把網站映像檔推到 Docker Hub",
    "to": "xu3469"
+  },
+  {
+   "t": "2026-12-28T05:30:20Z",
+   "who": "Gimin1012",
+   "type": "move",
+   "card": 1,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T05:30:22Z",
+   "who": "Gimin1012",
+   "type": "comment",
+   "card": 1,
+   "text": "做了什麼：接手 #1，確認 app/ 是靜態網站。\n結果：將使用 Nginx 提供首頁，正在準備本機 Docker 測試環境。\n接下來要誰做什麼：由 @Gimin1012 建置映像檔、測試容器並送出 PR。"
   }
  ]
 }
