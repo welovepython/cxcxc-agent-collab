@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T06:26:19.228Z",
+ "exportedAt": "2026-12-28T06:26:53.102Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -176,7 +176,7 @@
    "text": "@welovepython 容器裡的 Nginx 使用 8080 埠，專案根目錄的 `Dockerfile` 第 3 行寫的是 `EXPOSE 8080`。EC2 主機對外使用 80 埠，所以 `docker run` 要寫 `-p 80:8080`，左邊是主機埠，右邊是容器埠。`deploy/user-data.sh` 已使用相同設定。"
   },
   {
-   "t": "2026-12-28T06:26:10.000Z",
+   "t": "2026-12-28T06:26:10Z",
    "who": "Gimin1012",
    "type": "move",
    "card": 7,
