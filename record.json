@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T05:54:36.034Z",
+ "exportedAt": "2026-12-28T06:01:13.858Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -96,6 +96,20 @@
    "type": "comment",
    "card": 3,
    "text": "做了什麼：新增 .github/workflows/push-image.yml，並從 card-3 送出 PR #5。main 更新時會 build 映像檔，推到 Docker Hub 的 agent-collab-site:latest，帳號與 token 讀取 Secrets（DOCKERHUB_USERNAME、DOCKERHUB_TOKEN）。\n結果：PR 已送出；workflow 要合併到 main 後才會首次執行。容器使用的 port 是 8080（EC2 連接埠請對應 8080）。\n接下來要誰做什麼：請 C（@welovepython）檢查 PR #5。合併後請確認 Actions 綠燈、Docker Hub 上的映像檔是 Public，且不登入就能 docker pull。"
+  },
+  {
+   "t": "2026-12-28T06:00:42Z",
+   "who": "welovepython",
+   "type": "move",
+   "card": 3,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:00:44Z",
+   "who": "welovepython",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：照完成標準驗收 #3，並合併 PR #5。\n結果：全部符合。Actions 綠燈；Docker Hub 的 `welovepython/agent-collab-site:latest` 是 Public；不登入可以從 Docker Hub 下載完整映像檔（驗收的電腦沒有 Docker，改用 registry API 下載全部內容並核對雜湊值，效果等同 docker pull，但沒有實際啟動容器）；帳號與 token 都從 Secrets 讀取；容器 port 是 8080。\n接下來要誰做什麼：由 @welovepython 接 #2，在 EC2 上用這個映像檔啟動網站，連接埠對應 80:8080。"
   }
  ]
 }
