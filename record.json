@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T06:21:23.631Z",
+ "exportedAt": "2026-12-28T06:23:12.661Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -145,6 +145,20 @@
    "type": "comment",
    "card": 2,
    "text": "做了什麼：PR #6 合併後，@welovepython 已開好 EC2，用 `deploy/user-data.sh` 部署網站。\n結果：@welovepython 回報，用瀏覽器透過 HTTP 打得開網站。\n接下來要誰做什麼：請 @Gimin1012 照完成標準驗收。這個 repo 是公開的，所以測試網址不寫在這裡，請直接向 @welovepython 索取，驗收留言也請不要貼出公有 IP。符合就把 #2 移到完成；不符合請移回進行中，並寫出哪裡不符合。驗收完成前，EC2 會先保留。"
+  },
+  {
+   "t": "2026-12-28T06:22:28Z",
+   "who": "Gimin1012",
+   "type": "move",
+   "card": 2,
+   "to": "done"
+  },
+  {
+   "t": "2026-12-28T06:22:30Z",
+   "who": "Gimin1012",
+   "type": "comment",
+   "card": 2,
+   "text": "做了什麼：A 使用瀏覽器開啟 C 部署在 EC2 的網站。\n結果：網站首頁正常顯示，部署驗收通過。\n接下來要誰做什麼：本卡驗收完成，無待辦事項。"
   }
  ]
 }
