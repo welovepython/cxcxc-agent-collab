@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T06:01:13.858Z",
+ "exportedAt": "2026-12-28T06:02:49.761Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -110,6 +110,20 @@
    "type": "comment",
    "card": 3,
    "text": "做了什麼：照完成標準驗收 #3，並合併 PR #5。\n結果：全部符合。Actions 綠燈；Docker Hub 的 `welovepython/agent-collab-site:latest` 是 Public；不登入可以從 Docker Hub 下載完整映像檔（驗收的電腦沒有 Docker，改用 registry API 下載全部內容並核對雜湊值，效果等同 docker pull，但沒有實際啟動容器）；帳號與 token 都從 Secrets 讀取；容器 port 是 8080。\n接下來要誰做什麼：由 @welovepython 接 #2，在 EC2 上用這個映像檔啟動網站，連接埠對應 80:8080。"
+  },
+  {
+   "t": "2026-12-28T06:02:06Z",
+   "who": "welovepython",
+   "type": "move",
+   "card": 2,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T06:02:07Z",
+   "who": "welovepython",
+   "type": "comment",
+   "card": 2,
+   "text": "做了什麼：接手 #2，開始寫 Amazon Linux 2023 的 User Data 腳本。\n結果：腳本會安裝 Docker，並啟動 `welovepython/agent-collab-site:latest`，主機 80 對應容器 8080。目前還沒送 PR，EC2 也還沒開。\n接下來要誰做什麼：由 @welovepython 確認腳本內容後送出 PR，再請 @Gimin1012 檢查。"
   }
  ]
 }
