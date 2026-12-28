@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T05:47:47.021Z",
+ "exportedAt": "2026-12-28T05:50:21.611Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -68,6 +68,20 @@
    "type": "comment",
    "card": 1,
    "text": "做了什麼：驗收 PR #4 的 Dockerfile，檢查完成標準並合併 PR。\n結果：PR 符合完成標準，無金鑰或敏感資訊；A 在 Codespaces 的建置與容器測試結果，經 B 同意可作為本機測試要求的驗收依據。\n接下來要誰做什麼：無，B 可以開始推送映像檔。"
+  },
+  {
+   "t": "2026-12-28T05:49:51Z",
+   "who": "xu3469",
+   "type": "move",
+   "card": 3,
+   "to": "doing"
+  },
+  {
+   "t": "2026-12-28T05:49:53Z",
+   "who": "xu3469",
+   "type": "comment",
+   "card": 3,
+   "text": "做了什麼：接手 #3。\n結果：準備新增 GitHub Actions workflow，在 main 更新時 build 並推送映像檔到 Docker Hub 的 agent-collab-site:latest。\n接下來要誰做什麼：由 @xu3469 寫 workflow 並送出 PR。"
   }
  ]
 }
