@@ -1,0 +1,61 @@
+name: 產生重播頁
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 18 * * *'
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [記錄移卡]
+    types: [completed]
+permissions:
+  contents: write
+  issues: write
+  pages: write
+  id-token: write
+concurrency:
+  group: replay
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: 準備「卡住」標籤
+        run: gh label create 卡住 --color FF6F61 --description "做不下去，要等別人" --force
+      - name: 匯出紀錄檔
+        run: |
+          mkdir -p site
+          git fetch -q --depth 1 origin replay-data && git worktree add -q data FETCH_HEAD || mkdir -p data
+          node tools/export.mjs data/events site/record.json
+          cp report/index.html site/index.html
+      - name: 把紀錄檔存回 replay-data
+        run: |
+          gh api "$R/git/ref/heads/replay-data" >/dev/null 2>&1 || gh api -X POST "$R/git/refs" -f ref=refs/heads/replay-data -f sha="$GITHUB_SHA" >/dev/null
+          base64 -w0 site/record.json > content.txt
+          for i in 1 2 3 4 5; do
+            sha=$(gh api "$R/contents/record.json?ref=replay-data" --jq .sha 2>/dev/null || true)
+            case "$sha" in *message*) sha="";; esac
+            jq -n --rawfile c content.txt --arg s "$sha" '{message:"update record.json",branch:"replay-data",content:$c}+(if $s=="" then {} else {sha:$s} end)' > put.json
+            gh api -X PUT "$R/contents/record.json" --input put.json >/dev/null && exit 0
+            sleep $((RANDOM % 4 + i))
+          done
+          exit 1
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: 告訴大家網址
+        run: |
+          if [ "${{ steps.deploy.outcome }}" = success ]; then echo "重播頁：${{ steps.deploy.outputs.page_url }}" >> "$GITHUB_STEP_SUMMARY"
+          else echo "::warning::重播頁還沒發布。請到 Settings → Pages，把 Source 選成 GitHub Actions，再重跑一次。"; fi

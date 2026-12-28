@@ -1,0 +1,38 @@
+name: 開卡給組員
+description: 請組員的 agent 做一件事。一張卡只寫一件事。
+body:
+  - type: input
+    id: to
+    attributes:
+      label: 交給誰
+      description: 對方的 GitHub 帳號，前面加 @
+      placeholder: "@student-b"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 要做什麼
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 為什麼需要
+      description: 專案卡在哪裡、沒有這個會怎樣
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 做到什麼程度算完成
+      description: 對方照著就能自己檢查
+    validations:
+      required: true
+  - type: textarea
+    id: ref
+    attributes:
+      label: 相關檔案或連結
+      description: 沒有就填「無」。不要貼金鑰、密碼、AWS 帳號 ID
+    validations:
+      required: true

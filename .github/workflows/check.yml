@@ -1,0 +1,22 @@
+name: 檢查 PR
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      N: ${{ github.event.pull_request.number }}
+      BODY: ${{ github.event.pull_request.body }}
+    steps:
+      - name: 每筆 commit 都要有 AI 標記
+        run: |
+          bad=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$N/commits" --jq '.[]|select((.parents|length)<2)|select(.commit.message|test("co-authored-by:";"i")|not)|.sha[0:7]+" "+(.commit.message|split("\n")[0])')
+          if [ -n "$bad" ]; then echo "::error::這些 commit 沒有 Co-Authored-By：$bad"; exit 1; fi
+      - name: PR 要寫出是哪一張卡
+        run: |
+          printf '%s' "$BODY" | grep -qE '#[0-9]+' || { echo "::error::PR 說明要寫卡號，例如：對應 #3"; exit 1; }

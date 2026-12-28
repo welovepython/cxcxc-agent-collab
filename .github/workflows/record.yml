@@ -1,0 +1,36 @@
+name: 記錄移卡
+on:
+  issues:
+    types: [opened, status_changed, labeled, unlabeled]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  record:
+    if: (github.event.action != 'labeled' && github.event.action != 'unlabeled') || github.event.label.name == '卡住'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: repos/${{ github.repository }}
+    steps:
+      - name: 把這次移卡存成一個檔案
+        run: |
+          jq -c '{at:.issue.updated_at,action,issue:.issue.number,from:.changes.status.from.name,to:.status.name,now:.issue.status.name,label:.label.name,actor:.sender.login}' "$GITHUB_EVENT_PATH" > ev.json
+          cat ev.json
+          gh api "$R/git/ref/heads/replay-data" >/dev/null 2>&1 || gh api -X POST "$R/git/refs" -f ref=refs/heads/replay-data -f sha="$GITHUB_SHA" >/dev/null || true
+          for i in 1 2 3 4 5 6 7 8; do
+            gh api -X PUT "$R/contents/events/${GITHUB_RUN_ID}.json" -f message="event ${GITHUB_RUN_ID}" -f branch=replay-data -f content="$(base64 -w0 ev.json)" >/dev/null && exit 0
+            sleep $((RANDOM % 5 + i))
+          done
+          exit 1
+      - name: 檢查卡片格式
+        if: github.event.action == 'opened'
+        env:
+          BODY: ${{ github.event.issue.body }}
+          N: ${{ github.event.issue.number }}
+        run: |
+          miss=""
+          for h in 交給誰 要做什麼 為什麼需要 做到什麼程度算完成 相關檔案或連結; do
+            printf '%s\n' "$BODY" | tr -d '\r' | grep -qx "### $h" || miss="$miss「$h」"
+          done
+          [ -z "$miss" ] || gh issue comment "$N" -R "$GITHUB_REPOSITORY" -b "格式檢查：這張卡少了 ${miss}，請開卡的 agent 補上。"
