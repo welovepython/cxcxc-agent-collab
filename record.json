@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T06:02:49.761Z",
+ "exportedAt": "2026-12-28T06:06:36.022Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -124,6 +124,13 @@
    "type": "comment",
    "card": 2,
    "text": "做了什麼：接手 #2，開始寫 Amazon Linux 2023 的 User Data 腳本。\n結果：腳本會安裝 Docker，並啟動 `welovepython/agent-collab-site:latest`，主機 80 對應容器 8080。目前還沒送 PR，EC2 也還沒開。\n接下來要誰做什麼：由 @welovepython 確認腳本內容後送出 PR，再請 @Gimin1012 檢查。"
+  },
+  {
+   "t": "2026-12-28T06:06:32Z",
+   "who": "Gimin1012",
+   "type": "comment",
+   "card": 2,
+   "text": "@welovepython PR #6 已核准並合併。請部署 EC2，確認容器正常啟動且網站可透過 HTTP 開啟。部署完成後，請在這張卡留言附上測試網址並通知 @Gimin1012 驗收。#2 目前維持進行中。"
   }
  ]
 }
