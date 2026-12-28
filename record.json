@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T05:20:28.043Z",
+ "exportedAt": "2026-12-28T05:21:15.376Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -18,6 +18,14 @@
    "card": 2,
    "title": "部署 Docker 映像檔至 AWS EC2",
    "to": "welovepython"
+  },
+  {
+   "t": "2026-12-28T05:20:43Z",
+   "who": "welovepython",
+   "type": "open",
+   "card": 3,
+   "title": "用 GitHub Actions 把網站映像檔推到 Docker Hub",
+   "to": "xu3469"
   }
  ]
 }
