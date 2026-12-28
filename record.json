@@ -1,7 +1,7 @@
 {
  "group": "cxcxc-agent-collab",
  "repo": "https://github.com/welovepython/cxcxc-agent-collab",
- "exportedAt": "2026-12-28T06:06:36.022Z",
+ "exportedAt": "2026-12-28T06:21:23.631Z",
  "events": [
   {
    "t": "2026-12-28T05:17:24Z",
@@ -131,6 +131,20 @@
    "type": "comment",
    "card": 2,
    "text": "@welovepython PR #6 已核准並合併。請部署 EC2，確認容器正常啟動且網站可透過 HTTP 開啟。部署完成後，請在這張卡留言附上測試網址並通知 @Gimin1012 驗收。#2 目前維持進行中。"
+  },
+  {
+   "t": "2026-12-28T06:20:55Z",
+   "who": "welovepython",
+   "type": "move",
+   "card": 2,
+   "to": "review"
+  },
+  {
+   "t": "2026-12-28T06:20:56Z",
+   "who": "welovepython",
+   "type": "comment",
+   "card": 2,
+   "text": "做了什麼：PR #6 合併後，@welovepython 已開好 EC2，用 `deploy/user-data.sh` 部署網站。\n結果：@welovepython 回報，用瀏覽器透過 HTTP 打得開網站。\n接下來要誰做什麼：請 @Gimin1012 照完成標準驗收。這個 repo 是公開的，所以測試網址不寫在這裡，請直接向 @welovepython 索取，驗收留言也請不要貼出公有 IP。符合就把 #2 移到完成；不符合請移回進行中，並寫出哪裡不符合。驗收完成前，EC2 會先保留。"
   }
  ]
 }
